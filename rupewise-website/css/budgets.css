@@ -8,9 +8,9 @@
 
 .budget-card {
   margin-bottom: 0;
+  animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* Category name on the left, delete button on the right */
 .budget-header {
   display: flex;
   justify-content: space-between;
@@ -29,11 +29,12 @@
 
 .budget-numbers span {
   color: var(--text);
-  font-weight: 600;
-  font-size: 1.1rem;
+  font-weight: 700;
+  font-size: 1.15rem;
 }
 
 .budget-percent {
   margin: 10px 0 0;
   font-size: 0.85rem;
+  font-weight: 500;
 }

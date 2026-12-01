@@ -1,14 +1,28 @@
-/* insights.css — styles only for insights.html */
+/* insights.css — animated vibrant tips for insights.html */
 
-/* One tip: a coloured bar on the left shows its kind */
 .tip {
-  padding: 14px 16px;
+  padding: 15px 18px;
   margin-bottom: 12px;
   border: 1px solid var(--border);
-  border-left: 4px solid var(--primary);
-  border-radius: 10px;
+  border-left: 5px solid var(--primary);
+  border-radius: 12px;
   background: var(--card-2);
   line-height: 1.5;
+  font-weight: 500;
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.tip:nth-child(2) { animation-delay: 0.05s; }
+.tip:nth-child(3) { animation-delay: 0.10s; }
+.tip:nth-child(4) { animation-delay: 0.15s; }
+.tip:nth-child(5) { animation-delay: 0.20s; }
+.tip:nth-child(6) { animation-delay: 0.25s; }
+.tip:nth-child(7) { animation-delay: 0.30s; }
+
+.tip:hover {
+  transform: translateX(6px);
+  box-shadow: var(--shadow);
 }
 
 .tip:last-child {
@@ -17,12 +31,15 @@
 
 .tip.good {
   border-left-color: var(--income);
+  background: rgba(16, 185, 129, 0.08);
 }
 
 .tip.warn {
   border-left-color: var(--warning);
+  background: rgba(245, 158, 11, 0.09);
 }
 
 .tip.bad {
   border-left-color: var(--expense);
+  background: rgba(244, 63, 94, 0.08);
 }

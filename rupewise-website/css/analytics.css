@@ -1,6 +1,16 @@
-/* analytics.css — styles only for analytics.html */
+/* analytics.css — animated vibrant charts for analytics.html */
 
-/* The bar chart: one column per month */
+@keyframes barGrow {
+  from {
+    transform: scaleY(0);
+    opacity: 0.35;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
 .month-chart {
   display: flex;
   align-items: stretch;
@@ -19,49 +29,60 @@
   min-width: 0;
 }
 
-/* The bars sit at the bottom of the column; their height is a percentage */
 .bars {
   flex: 1;
   width: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .bar {
-  width: 28%;
-  max-width: 28px;
-  min-height: 2px;
-  border-radius: 6px 6px 0 0;
+  width: 30%;
+  max-width: 30px;
+  min-height: 3px;
+  border-radius: 7px 7px 0 0;
+  transform-origin: bottom;
+  animation: barGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.bar:hover {
+  transform: scaleY(1.04);
+  filter: brightness(1.08);
 }
 
 .bar.income {
-  background: var(--income);
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  box-shadow: 0 6px 16px -6px rgba(16, 185, 129, 0.55);
 }
 
 .bar.expense {
-  background: var(--expense);
+  background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+  box-shadow: 0 6px 16px -6px rgba(244, 63, 94, 0.5);
 }
 
 .month-label {
   font-size: 0.8rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
 .chart-legend {
   display: flex;
-  gap: 16px;
+  gap: 18px;
   margin-top: 14px;
   font-size: 0.85rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
 .legend::before {
   content: "";
   display: inline-block;
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 3px;
   margin-right: 6px;
 }
@@ -74,14 +95,15 @@
   background: var(--expense);
 }
 
-/* Category rows */
 .cat-row {
   margin-bottom: 14px;
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .cat-labels {
   display: flex;
   justify-content: space-between;
   font-size: 0.9rem;
+  font-weight: 500;
   margin-bottom: 6px;
 }

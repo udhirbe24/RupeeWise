@@ -1,6 +1,5 @@
 /* profile.css — styles only for profile.html */
 
-/* Avatar and name side by side */
 .profile-head {
   display: flex;
   align-items: center;
@@ -8,24 +7,30 @@
 }
 
 .avatar {
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--primary);
+  background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
   color: var(--on-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--heading-font);
-  font-size: 1.8rem;
-  font-weight: 700;
+  font-size: 1.9rem;
+  font-weight: 800;
   text-transform: uppercase;
+  box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.55);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.profile-head:hover .avatar {
+  transform: scale(1.06) rotate(-3deg);
 }
 
 .profile-name {
   margin: 0 0 4px;
   font-family: var(--heading-font);
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: 1.45rem;
+  font-weight: 800;
 }

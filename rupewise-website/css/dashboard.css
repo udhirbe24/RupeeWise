@@ -1,6 +1,5 @@
-/* dashboard.css — styles only for dashboard.html */
+/* dashboard.css — animated layout styles for dashboard.html */
 
-/* Two cards side by side; the recent list spans the full width below */
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -11,9 +10,9 @@
   grid-column: 1 / -1;
 }
 
-/* Spending bars */
 .category-row {
   margin-bottom: 16px;
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .category-row:last-child {
@@ -24,10 +23,10 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.9rem;
+  font-weight: 500;
   margin-bottom: 8px;
 }
 
-/* Recent transactions list: each row lifts slightly on hover */
 .recent-row {
   display: flex;
   justify-content: space-between;
@@ -36,7 +35,7 @@
   margin: 0 -12px;
   border-bottom: 1px solid var(--border);
   border-radius: 10px;
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.2s, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .recent-row:last-child {
@@ -45,12 +44,12 @@
 
 .recent-row:hover {
   background: var(--surface-hover);
-  transform: translateX(4px);
+  transform: translateX(6px);
 }
 
 .recent-title {
   margin: 0;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .recent-meta {
@@ -58,7 +57,6 @@
   font-size: 0.8rem;
 }
 
-/* Upcoming bills: date badge, name, and days left */
 .bill-row {
   display: flex;
   align-items: center;
@@ -66,25 +64,26 @@
   padding: 12px;
   margin: 0 -12px;
   border-radius: 10px;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bill-row:hover {
   background: var(--surface-hover);
+  transform: translateX(4px);
 }
 
 .bill-date {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: var(--primary-soft);
+  background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
   color: var(--primary);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.1;
 }
 
@@ -104,17 +103,17 @@
 }
 
 .bill-name {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .bill-amount {
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-/* "due soon" text turns amber when the bill is within 3 days */
 .bill-soon {
   color: var(--warning);
+  font-weight: 600;
 }
 
 @media (max-width: 767px) {

@@ -8,9 +8,9 @@
 
 .goal-card {
   margin-bottom: 0;
+  animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* Goal name on the left, delete button on the right */
 .goal-header {
   display: flex;
   justify-content: space-between;
@@ -29,17 +29,16 @@
 
 .goal-numbers span {
   color: var(--text);
-  font-weight: 600;
-  font-size: 1.1rem;
+  font-weight: 700;
+  font-size: 1.15rem;
 }
 
 .goal-done-text {
   margin: 12px 0 0;
   color: var(--income);
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* "Add money" input and button side by side */
 .add-money-row {
   display: flex;
   gap: 8px;
