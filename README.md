@@ -65,7 +65,7 @@ Then open `http://localhost:5050` in your browser. (You can override the port wi
 
 ```text
 .
-├── RupeeWise_Mini_Project_Report.pdf   # UCS553: UI/UX Design Mini Project Report (with UI screenshots)
+├── RupeeWise_Mini_Project_Report.pdf   # UCS542: UI/UX Design Mini Project Report (with UI screenshots)
 ├── README.md
 ├── .gitignore
 └── rupewise-website/
@@ -82,7 +82,7 @@ Then open `http://localhost:5050` in your browser. (You can override the port wi
 
 ## Academic Context
 
-- **Course**: UCS553: UI/UX Design (Mini Project)
+- **Course**: UCS542: UI/UX Design (Mini Project)
 - **Institution**: Thapar Institute of Engineering and Technology, Patiala
 - **Submitted By**: Uday Dhir (`1024030168`)
 - **Under the Guidance of**: Ms. Mandeep Kaur
