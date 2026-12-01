@@ -2,7 +2,8 @@
 
 Mindful Personal Finance & Wealth Management Platform built for university students and early-career earners in India. RupeeWise tracks income, expenses, monthly category budgets, savings goals, recurring subscriptions, and rule-based financial insights using plain HTML5, CSS3, Vanilla JavaScript, and a zero-dependency Node.js backend.
 
-All account credentials and financial records are stored locally on the host machine with no external npm packages, no bank account linking, and no SMS access.
+- **Live Demo (GitHub Pages)**: https://udhirbe24.github.io/RupeeWise/ (runs in browser static mode using `localStorage`)
+- **Local Mode**: Stores account credentials and financial records locally on the host machine via `server.js` with no external npm packages, no bank account linking, and no SMS access.
 
 ---
 

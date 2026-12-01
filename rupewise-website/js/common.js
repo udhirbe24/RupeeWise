@@ -2,6 +2,17 @@
 
 // The backend address that stores all the data (see server.js)
 const API_URL = "/api/data";
+const STATIC_USER_KEY = "rupewise_static_user";
+const STATIC_DATA_PREFIX = "rupewise_static_data_";
+
+// True when hosted on static hosting (e.g. GitHub Pages) where server.js is not running
+function isStaticHost() {
+  return window.location.hostname.endsWith(".github.io") || window.location.protocol === "file:";
+}
+
+function getStaticUsername() {
+  return localStorage.getItem(STATIC_USER_KEY);
+}
 
 // Send the user to the login page (used when the server says "not logged in")
 function goToLogin() {
@@ -9,17 +20,44 @@ function goToLogin() {
   return new Promise(() => {}); // never finish, so the page stops loading data
 }
 
+// Get current logged-in username (from server.js or static localStorage fallback)
+async function getCurrentUsername() {
+  if (isStaticHost()) return getStaticUsername() || "";
+  try {
+    const response = await fetch("/api/me");
+    if (response.ok) return (await response.json()).username;
+  } catch (error) {
+    console.error("Could not load the user name:", error);
+  }
+  return "";
+}
+
 // Log out: tell the server to end the session, then go to the login page
 async function logout() {
+  if (isStaticHost()) {
+    localStorage.removeItem(STATIC_USER_KEY);
+    window.location.href = "login.html";
+    return;
+  }
   await fetch("/api/logout", { method: "POST" });
   window.location.href = "login.html";
 }
 
-// ---------- Saving and loading (through the backend) ----------
+// ---------- Saving and loading (through the backend or localStorage on static hosting) ----------
 
 // Load all data from the server. On the first run the server has no data yet,
 // so we save the sample data and return it.
 async function loadData() {
+  if (isStaticHost()) {
+    const user = getStaticUsername();
+    if (!user) return goToLogin();
+    const raw = localStorage.getItem(STATIC_DATA_PREFIX + user.toLowerCase());
+    if (raw) return JSON.parse(raw);
+    const fresh = makeSampleData();
+    localStorage.setItem(STATIC_DATA_PREFIX + user.toLowerCase(), JSON.stringify(fresh));
+    return fresh;
+  }
+
   try {
     const response = await fetch(API_URL);
     // Not logged in: send the user to the login page and stop here
@@ -44,6 +82,13 @@ let saveQueue = Promise.resolve();
 
 // Send all data to the server
 function saveData(data) {
+  if (isStaticHost()) {
+    const user = getStaticUsername();
+    if (!user) return goToLogin();
+    localStorage.setItem(STATIC_DATA_PREFIX + user.toLowerCase(), JSON.stringify(data));
+    return Promise.resolve();
+  }
+
   saveQueue = saveQueue
     .then(async () => {
       const response = await fetch(API_URL, {

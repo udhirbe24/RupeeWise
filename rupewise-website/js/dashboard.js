@@ -27,14 +27,8 @@ function daysUntil(date) {
 }
 
 async function initDashboard() {
-  // Greeting with the user's name (the server knows who is logged in)
-  let name = "";
-  try {
-    const response = await fetch("/api/me");
-    if (response.ok) name = (await response.json()).username;
-  } catch (error) {
-    console.error("Could not load the user name:", error);
-  }
+  // Greeting with the user's name
+  const name = await getCurrentUsername();
   document.getElementById("greeting").textContent = name
     ? `${timeOfDayGreeting()}, ${name}`
     : timeOfDayGreeting();
