@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subscriptions | RupeeWise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/subscriptions.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="sidebar-logo">₹ RupeeWise</div>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-button"><span class="nav-icon"></span>Dashboard</a>
+          <a href="transactions.html" class="nav-button"><span class="nav-icon"></span>Transactions</a>
+          <a href="budgets.html" class="nav-button"><span class="nav-icon"></span>Budgets</a>
+          <a href="goals.html" class="nav-button"><span class="nav-icon"></span>Goals</a>
+          <a href="subscriptions.html" class="nav-button active"><span class="nav-icon"></span>Subscriptions</a>
+          <button class="nav-button logout-button" onclick="logout()"><span class="nav-icon"></span>Log out</button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <h1 class="page-title">Subscriptions</h1>
+        <p class="page-subtitle">Keep track of your recurring monthly payments.</p>
+
+        <!-- Totals -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p class="stat-label">Monthly total</p>
+            <p class="stat-value expense" id="monthly-total">₹0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Yearly total</p>
+            <p class="stat-value expense" id="yearly-total">₹0</p>
+          </div>
+        </div>
+
+        <!-- Add form -->
+        <div class="card">
+          <h2>Add subscription</h2>
+          <form class="form" id="sub-form">
+            <label>
+              Name
+              <input class="input" id="s-name" placeholder="e.g. Netflix" />
+            </label>
+            <label>
+              Monthly amount (₹)
+              <input class="input" id="s-amount" type="number" min="0" placeholder="499" />
+            </label>
+            <label>
+              Billing day (1–28)
+              <input class="input" id="s-day" type="number" min="1" max="28" placeholder="5" />
+            </label>
+            <button class="btn" type="submit">Add</button>
+          </form>
+        </div>
+
+        <!-- List -->
+        <div class="card">
+          <h2>All subscriptions</h2>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Amount / month</th>
+                  <th>Billing</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="sub-rows"></tbody>
+            </table>
+            <p class="empty-text" id="no-subs" hidden>No subscriptions yet. Add one above.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/subscriptions.js"></script>
+  </body>
+</html>

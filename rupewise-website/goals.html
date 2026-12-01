@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goals | RupeeWise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/goals.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="sidebar-logo">₹ RupeeWise</div>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-button"><span class="nav-icon"></span>Dashboard</a>
+          <a href="transactions.html" class="nav-button"><span class="nav-icon"></span>Transactions</a>
+          <a href="budgets.html" class="nav-button"><span class="nav-icon"></span>Budgets</a>
+          <a href="goals.html" class="nav-button active"><span class="nav-icon"></span>Goals</a>
+          <a href="subscriptions.html" class="nav-button"><span class="nav-icon"></span>Subscriptions</a>
+          <button class="nav-button logout-button" onclick="logout()"><span class="nav-icon"></span>Log out</button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <h1 class="page-title">Goals</h1>
+        <p class="page-subtitle">Save up for the things that matter.</p>
+
+        <!-- Add form -->
+        <div class="card">
+          <h2>Add a goal</h2>
+          <form class="form" id="goal-form">
+            <label>
+              Goal title
+              <input class="input" id="g-title" placeholder="e.g. Bike" />
+            </label>
+            <label>
+              Target amount (₹)
+              <input class="input" id="g-target" type="number" min="0" placeholder="50000" />
+            </label>
+            <button class="btn" type="submit">Add goal</button>
+          </form>
+        </div>
+
+        <p class="empty-text" id="no-goals" hidden>No goals yet. Add one above.</p>
+
+        <!-- One card per goal (filled by js/goals.js) -->
+        <div class="goal-grid" id="goal-grid"></div>
+      </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/goals.js"></script>
+  </body>
+</html>

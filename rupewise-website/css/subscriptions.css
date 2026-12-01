@@ -1,0 +1,13 @@
+/* subscriptions.css — styles only for subscriptions.html */
+
+/* Keep the billing text on one line on desktop */
+.table td.muted {
+  white-space: nowrap;
+}
+
+/* On phones, let the billing text wrap */
+@media (max-width: 767px) {
+  .table td.muted {
+    white-space: normal;
+  }
+}

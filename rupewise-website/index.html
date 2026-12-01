@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RupeeWise | Personal finance, made simple</title>
+    <meta name="description" content="RupeeWise helps you track income, expenses, budgets, savings goals and subscriptions in one place." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+  </head>
+  <body>
+    <!-- Top bar -->
+    <header class="landing-nav">
+      <a href="index.html" class="landing-brand">₹ RupeeWise</a>
+      <div class="landing-nav-links">
+        <a href="#features" class="landing-link">Features</a>
+        <a href="#how-it-works" class="landing-link">How it works</a>
+        <a href="login.html" class="btn btn-ghost">Log in</a>
+        <a href="login.html#register" class="btn">Get started</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Your money, organised in one place
+        </span>
+        <svg class="hero-mark" viewBox="0 0 100 64" aria-hidden="true">
+          <path d="M2 62 C 30 34, 58 18, 98 2 C 86 28, 80 44, 72 62 C 60 46, 36 42, 2 62 Z" fill="#d7dbdf" />
+          <path d="M98 2 C 84 22, 78 40, 72 62 C 66 44, 60 34, 50 28 C 66 24, 84 16, 98 2 Z" fill="#9aa3ad" />
+        </svg>
+        <h1>Know exactly where<br /><span class="gradient-text">every rupee goes.</span></h1>
+        <p class="hero-sub">
+          Track income and expenses, set monthly budgets, reach savings goals and keep every
+          subscription under control, all in one clean dashboard.
+        </p>
+        <div class="hero-actions">
+          <a href="login.html#register" class="btn btn-large">Create free account</a>
+          <a href="login.html" class="btn btn-large btn-outline">Log in</a>
+        </div>
+
+        <!-- A picture of the dashboard (decoration only) -->
+        <div class="mock-window" aria-hidden="true">
+          <div class="mock-bar"><span></span><span></span><span></span></div>
+          <div class="mock-body">
+            <div class="mock-tile"><small>Income</small><strong style="color: var(--income)">₹98,200</strong></div>
+            <div class="mock-tile"><small>Expenses</small><strong style="color: var(--expense)">₹38,518</strong></div>
+            <div class="mock-tile"><small>Savings rate</small><strong>61%</strong></div>
+            <div class="mock-chart">
+              <div style="height: 42%"></div>
+              <div style="height: 58%"></div>
+              <div style="height: 35%"></div>
+              <div style="height: 70%"></div>
+              <div style="height: 52%"></div>
+              <div style="height: 88%"></div>
+              <div style="height: 64%"></div>
+              <div style="height: 80%"></div>
+              <div style="height: 96%"></div>
+              <div style="height: 74%"></div>
+              <div style="height: 86%"></div>
+              <div style="height: 100%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+      <p class="section-eyebrow">Features</p>
+      <h2 class="section-title">Everything you need to stay in control</h2>
+      <p class="section-sub">Simple tools that show you the numbers that matter, and warn you before they go wrong.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4"/><path d="M20 16H6l4 4"/></svg>
+          </div>
+          <h3>Track every transaction</h3>
+          <p>Log income and expenses, search and filter them, and export everything to CSV whenever you need it.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+          </div>
+          <h3>Budgets with early warnings</h3>
+          <p>Set a monthly limit per category. You get a warning at 80% and an alert the moment you go over.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+          </div>
+          <h3>Analytics over time</h3>
+          <p>See income against expenses for the last six months and where this month's money went.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          </div>
+          <h3>Subscriptions and bills</h3>
+          <p>See what you pay each month and each year, and which bills are due in the next few days.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="features" id="how-it-works" style="padding-bottom: 0">
+      <p class="section-eyebrow">How it works</p>
+      <h2 class="section-title">Up and running in three steps</h2>
+      <p class="section-sub">No setup and no bank linking. You add what you spend and earn.</p>
+    </section>
+    <section class="steps">
+      <div class="step">
+        <span class="step-number">01</span>
+        <h3>Create your account</h3>
+        <p>Pick a username and a password. Your data is saved to your own computer.</p>
+      </div>
+      <div class="step">
+        <span class="step-number">02</span>
+        <h3>Add your numbers</h3>
+        <p>Log transactions, set budgets, add savings goals and list your subscriptions.</p>
+      </div>
+      <div class="step">
+        <span class="step-number">03</span>
+        <h3>Act on the insights</h3>
+        <p>Check the dashboard, analytics and tips to see where to cut back and what to celebrate.</p>
+      </div>
+    </section>
+
+    <!-- Closing call to action -->
+    <section class="cta">
+      <h2>Start tracking in under a minute.</h2>
+      <p>Create a free account, then add your first transaction.</p>
+      <a href="login.html#register" class="btn btn-large btn-light">Get started</a>
+    </section>
+
+    <footer class="landing-footer">
+      <span>₹ RupeeWise</span>
+      <span>Your data stays on your own computer.</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | RupeeWise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Shared styles for every app page -->
+    <link rel="stylesheet" href="css/global.css" />
+    <!-- Styles only for the Dashboard page -->
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- The menu is drawn by js/sidebar.js -->
+      <aside class="sidebar"></aside>
+
+      <main class="main-content">
+        <h1 class="page-title" id="greeting">Welcome back</h1>
+        <p class="page-subtitle" id="today"></p>
+
+        <!-- 4 stat cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p class="stat-label">Income this month</p>
+            <p class="stat-value income" id="stat-income">₹0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Expenses this month</p>
+            <p class="stat-value expense" id="stat-expenses">₹0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Balance</p>
+            <p class="stat-value" id="stat-balance">₹0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Savings rate</p>
+            <p class="stat-value" id="stat-savings">0%</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Spending by category (filled by js/dashboard.js) -->
+          <div class="card">
+            <h2>Spending by category</h2>
+            <div id="category-bars"></div>
+          </div>
+
+          <!-- Bills due soon (filled by js/dashboard.js) -->
+          <div class="card">
+            <h2>Upcoming bills</h2>
+            <div id="upcoming-list"></div>
+          </div>
+
+          <!-- 5 most recent transactions (filled by js/dashboard.js) -->
+          <div class="card span-full">
+            <h2>Recent transactions</h2>
+            <div id="recent-list"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Scripts: data first, then shared helpers, then the menu, then this page's script -->
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

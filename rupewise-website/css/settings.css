@@ -1,0 +1,6 @@
+/* settings.css — styles only for settings.html */
+
+/* The danger-zone card keeps a little more space above its button */
+#reset-btn {
+  margin-top: 6px;
+}

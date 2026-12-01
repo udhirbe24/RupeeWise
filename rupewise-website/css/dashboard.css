@@ -1,0 +1,124 @@
+/* dashboard.css — styles only for dashboard.html */
+
+/* Two cards side by side; the recent list spans the full width below */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.span-full {
+  grid-column: 1 / -1;
+}
+
+/* Spending bars */
+.category-row {
+  margin-bottom: 16px;
+}
+
+.category-row:last-child {
+  margin-bottom: 0;
+}
+
+.category-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+/* Recent transactions list: each row lifts slightly on hover */
+.recent-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 12px;
+  margin: 0 -12px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 10px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.recent-row:last-child {
+  border-bottom: none;
+}
+
+.recent-row:hover {
+  background: var(--surface-hover);
+  transform: translateX(4px);
+}
+
+.recent-title {
+  margin: 0;
+  font-weight: 500;
+}
+
+.recent-meta {
+  margin: 3px 0 0;
+  font-size: 0.8rem;
+}
+
+/* Upcoming bills: date badge, name, and days left */
+.bill-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  margin: 0 -12px;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.bill-row:hover {
+  background: var(--surface-hover);
+}
+
+.bill-date {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.bill-date small {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.bill-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.bill-info p {
+  margin: 0;
+}
+
+.bill-name {
+  font-weight: 500;
+}
+
+.bill-amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* "due soon" text turns amber when the bill is within 3 days */
+.bill-soon {
+  color: var(--warning);
+}
+
+@media (max-width: 767px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

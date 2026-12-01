@@ -1,0 +1,52 @@
+/* goals.css — styles only for goals.html */
+
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.goal-card {
+  margin-bottom: 0;
+}
+
+/* Goal name on the left, delete button on the right */
+.goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.goal-header h2 {
+  margin: 0;
+}
+
+.goal-numbers {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.goal-numbers span {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.goal-done-text {
+  margin: 12px 0 0;
+  color: var(--income);
+  font-weight: 600;
+}
+
+/* "Add money" input and button side by side */
+.add-money-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.add-money-row .input {
+  flex: 1;
+  min-width: 0;
+}

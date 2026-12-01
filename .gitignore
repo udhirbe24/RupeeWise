@@ -1,0 +1,7 @@
+# Local user accounts, password hashes, and personal finance data (auto-created by server.js)
+rupewise-website/data/
+*.tmp
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,216 @@
+/* login.css — styles only for login.html */
+
+.auth-wrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+
+/* Left panel: the blue brand side with waves */
+.auth-side {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #ffffff;
+  background-color: var(--ocean);
+  background-image: var(--wave);
+  background-size: var(--wave-size);
+}
+
+.auth-brand {
+  position: relative;
+  margin-bottom: 44px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.auth-side h2 {
+  position: relative;
+  margin: 0 0 16px;
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.auth-side p {
+  position: relative;
+  margin: 0 0 26px;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.6;
+  max-width: 460px;
+}
+
+.auth-points {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #ffffff;
+}
+
+.auth-points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  transition: transform 0.2s;
+}
+
+.auth-points li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 3px rgba(185, 211, 154, 0.4);
+}
+
+.auth-points li:hover {
+  transform: translateX(4px);
+}
+
+/* Right panel: the form on the light grey background */
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 32px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-hover);
+}
+
+.auth-title {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.auth-hint {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Two tabs: "Log in" and "Create account" */
+.auth-tabs {
+  display: flex;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 9px;
+  background: none;
+  border: none;
+  border-radius: 9px;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.auth-tab:hover {
+  color: var(--text);
+}
+
+.auth-tab.active {
+  background: var(--ocean);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -6px rgba(58, 143, 192, 0.7);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.auth-form .input {
+  padding: 12px 14px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 13px;
+  margin-top: 4px;
+  font-size: 1rem;
+}
+
+.auth-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(229, 83, 61, 0.1);
+  border: 1px solid rgba(229, 83, 61, 0.3);
+  color: var(--expense);
+  font-size: 0.9rem;
+}
+
+.auth-back {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.auth-back a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.auth-back a:hover {
+  color: var(--ocean);
+}
+
+@media (max-width: 860px) {
+  .auth-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-side {
+    padding: 36px 24px;
+  }
+
+  .auth-side h2 {
+    font-size: 1.9rem;
+  }
+
+  .auth-points {
+    display: none;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "rupewise",
+  "private": true,
+  "version": "1.0.0",
+  "description": "RupeeWise personal finance tracker (website + backend)",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

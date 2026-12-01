@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings | RupeeWise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/settings.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- The menu is drawn by js/sidebar.js -->
+      <aside class="sidebar"></aside>
+
+      <main class="main-content">
+        <h1 class="page-title">Settings</h1>
+        <p class="page-subtitle">Manage the data saved in your RupeeWise account.</p>
+
+        <!-- Danger zone: resets the data of this account -->
+        <div class="card">
+          <h2>Your data</h2>
+          <p class="muted">Replace all your transactions, budgets, goals and subscriptions with the sample data. This cannot be undone.</p>
+          <button class="btn btn-danger" id="reset-btn">Reset to sample data</button>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/settings.js"></script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in | RupeeWise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+  <body>
+    <div class="auth-wrap">
+      <!-- Left side: brand message -->
+      <aside class="auth-side">
+        <a href="index.html" class="auth-brand">₹ RupeeWise</a>
+        <h2>Your money, in one clear view.</h2>
+        <p>Track spending, set budgets and reach your savings goals without the spreadsheets.</p>
+        <ul class="auth-points">
+          <li>Income and expenses at a glance</li>
+          <li>Budget alerts before you overspend</li>
+          <li>Every subscription in one list</li>
+        </ul>
+      </aside>
+
+      <!-- Right side: the form -->
+      <main class="auth-main">
+        <div class="auth-card">
+          <h1 class="auth-title">Welcome</h1>
+          <p class="auth-hint">Log in or create a free account to continue.</p>
+
+          <!-- Switch between logging in and creating an account -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login" type="button">Log in</button>
+            <button class="auth-tab" id="tab-register" type="button">Create account</button>
+          </div>
+
+          <form class="auth-form" id="auth-form">
+            <label>
+              Username
+              <input class="input" id="auth-username" autocomplete="username" required />
+            </label>
+            <label>
+              Password
+              <input class="input" id="auth-password" type="password" autocomplete="current-password" required />
+            </label>
+
+            <p class="auth-error" id="auth-error" hidden></p>
+
+            <button class="btn auth-submit" id="auth-submit" type="submit">Log in</button>
+          </form>
+
+          <p class="auth-back"><a href="index.html">← Back to home</a></p>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/login.js"></script>
+  </body>
+</html>

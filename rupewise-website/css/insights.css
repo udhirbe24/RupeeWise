@@ -1,0 +1,28 @@
+/* insights.css — styles only for insights.html */
+
+/* One tip: a coloured bar on the left shows its kind */
+.tip {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  background: var(--card-2);
+  line-height: 1.5;
+}
+
+.tip:last-child {
+  margin-bottom: 0;
+}
+
+.tip.good {
+  border-left-color: var(--income);
+}
+
+.tip.warn {
+  border-left-color: var(--warning);
+}
+
+.tip.bad {
+  border-left-color: var(--expense);
+}
